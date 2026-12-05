@@ -32,7 +32,7 @@ The parts library is `plugins/svg-infographic/skills/svg-infographic/scripts/svg
 
 ## Changing the rules in SKILL.md
 
-`SKILL.md` is what Claude reads. Write rules as plain instructions, and give a literal example when a rule could be misread. The wording rules apply to the skill's own text as well: no metaphors, and no numbers that change over time.
+`SKILL.md` contains the instructions that Codex and Claude Code follow. Write rules as plain instructions, and give a literal example when a rule could be misread. The wording rules apply to the skill's own text as well: no metaphors, and no numbers that change over time.
 
 ## Compatibility
 
@@ -54,7 +54,7 @@ The look of a figure can change in a minor release; the code that draws it keeps
 ## Releases
 
 1. Move the `[Unreleased]` entries in `CHANGELOG.md` under a new version heading with the date.
-2. Set `version` in `.claude-plugin/marketplace.json` (both places) and `plugins/svg-infographic/.claude-plugin/plugin.json`. The tests check that they match and that the changelog has the version.
+2. Set `version` in `.claude-plugin/marketplace.json` (both places) and both plugin manifests (`.claude-plugin/plugin.json` and `.codex-plugin/plugin.json` under `plugins/svg-infographic/`). The tests check that they match and that the changelog has the version.
 3. Merge, then create a GitHub release `vX.Y.Z` from `main` with the changelog entry as the notes.
 
 ## Pull requests

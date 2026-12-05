@@ -1,0 +1,12 @@
+{
+  "name": "svg-infographic",
+  "interface": { "displayName": "SVG Infographic" },
+  "plugins": [
+    {
+      "name": "svg-infographic",
+      "source": { "source": "local", "path": "./plugins/svg-infographic" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }
+  ]
+}

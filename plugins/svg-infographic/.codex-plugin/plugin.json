@@ -1,0 +1,25 @@
+{
+  "name": "svg-infographic",
+  "version": "1.4.0",
+  "description": "Draws business infographics as a single slide-ready SVG and checks them as PNG before handing them over",
+  "author": {
+    "name": "usuginus",
+    "url": "https://github.com/usuginus"
+  },
+  "homepage": "https://github.com/usuginus/svg-infographic",
+  "repository": "https://github.com/usuginus/svg-infographic",
+  "license": "MIT",
+  "keywords": [
+    "infographic",
+    "svg",
+    "diagram",
+    "slides"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "SVG Infographic",
+    "shortDescription": "Draw and check slide-ready SVG infographics",
+    "developerName": "usuginus",
+    "category": "Productivity"
+  }
+}

@@ -2,89 +2,101 @@
 
 [English](README.md)
 
-業務のインフォグラフィックを、スライドにそのまま貼れる 1 枚の SVG で描く [Claude Code](https://docs.claude.com/en/docs/claude-code) のスキルです。Claude が伝えることを決め、部品集で図を描き、実際のフォントでヘッドレスブラウザに測らせて問題を直してから、SVG と PNG を渡します。
+記事や設計書、議事録の要点を一枚の図にまとめる、[Codex](https://developers.openai.com/codex/) と [Claude Code](https://docs.claude.com/en/docs/claude-code) 用のスキルです。文章を貼って「図にして」と頼むと、内容に合わせて処理の流れや項目同士の関係を図解します。図は編集用の SVG と、チャットやスライドに貼れる PNG の両方で出力します。
 
-![Claude が図を描き、見せる前に実寸で確かめる](examples/intro-ja.png)
+[![会議メモを一枚の図にした例。「まずは社内で試す」という決定と、顧客への案内は試用後に判断するという方針が読み取れる。](examples/intro-ja.png)](examples/intro-ja.svg)
 
-この README の画像は、すべてこのスキルで描いています。描くスクリプトは [examples/gen_examples.py](examples/gen_examples.py) です。
+## 使い方
 
-## 導入
+インストールしたら、元の文章と一緒に、何を読み取りたいかを伝えてください。スキル名の指定は不要です。
 
-Claude Code で次の 2 つを実行します。
+- 「この設計書を読んで、注文が確定するまでの流れを図にして」
+- 「この3案の違いがひと目でわかる比較表を作って」
+- 「この障害報告から、発生から復旧までの経緯を時系列にまとめて」
+
+図の見出しやラベルは、依頼した言語で作成します。
+
+## インストール
+
+### Codex
+
+ターミナルで次のコマンドを実行し、Codex で新しいチャットを開いてください。
+
+```sh
+codex plugin marketplace add usuginus/svg-infographic
+codex plugin add svg-infographic@svg-infographic
+```
+
+### Claude Code
+
+Claude Code で次のコマンドを実行してください。
 
 ```
 /plugin marketplace add usuginus/svg-infographic
 /plugin install svg-infographic@svg-infographic
 ```
 
-あとは、図にしたい内容をふだんの言葉で頼むだけです。スキル名を指定しなくても使われます。
+## 図の例
 
-- 「この設計書の処理の流れを図解して」
-- 「3 つの案の比較を、スライドに貼れる図にして」
-- 「障害の経緯と再発防止策を、1 枚のインフォグラフィックにまとめて」
-
-図の文字は、頼んだときの言語で書かれます。
-
-## 特徴
-
-- **結論が先**: 見出しには、話題の名前ではなく、見た人に持ち帰ってほしい結論を書きます。1 枚で伝えることは 1 つです。
-- **推測でなく実測**: 描いた後に SVG をヘッドレスブラウザで開いて測ります。はみ出し、カードの端をまたぐ文字、文字の重なり、文字にかかる線や矢印、カードに入り込む矢印、文字にかかる塗りを見つけて直します。
-- **文字どおりの言葉**: 比喩を使わず、1 色に 1 つの意味を持たせ、時期によって変わる数値は載せません。
-- **日本語の折り返し**: 説明を 1 つの文字列で渡せば、幅に合わせて折り返します。句読点や助詞の後で折り、カタカナの語や英数字の途中では切らず、行頭に「、」「。」「」」や助詞を置きません。
-- **配色の差し替え**: `{"PRIMARY": "#7C3AED"}` のように色の役割ごとに指定すると、すべての部品が従います。
-
-## ギャラリー
-
-ギャラリーの画像は英語版と共通です。
+[日本語の図解例：設計書の説明文から、注文をデータベースに書き込むのは誰かを読み取る](examples/article-review/article-review-ja.png)
 
 | | |
 |---|---|
-| ![Claude fixes the layout until the browser reports nothing](examples/gallery-1-sequence.png) | ![Every figure follows the same rules](examples/gallery-2-before-after.png) |
-| **シーケンス図**: あなた・Claude・部品集・ブラウザの間で、問題が無くなるまで直す流れ | **変更前後**: スキルの規則に従うと、図の何が変わるか |
-| ![check() finds what an estimate of text width cannot](examples/gallery-3-check.png) | ![Every part belongs to one of four groups](examples/gallery-4-parts.png) |
-| **表と条件の行**: ブラウザでの確認が見つける問題と、目で見て確かめること | **階層図**: 部品集の部品を、描くものごとに 4 つに分けたもの |
+| ![図の作成から検査、修正までのやり取り](examples/gallery-1-sequence.png) | ![作成ルールを適用する前と後の比較](examples/gallery-2-before-after.png) |
+| **シーケンス図**　誰がどの順番で SVG を描き、検査し、修正するかを示します。 | **変更前後の比較**　見出しや配色をそろえると、図がどう変わるかを比較できます。 |
+| ![ブラウザで検出できるレイアウトの問題と対処方法](examples/gallery-3-check.png) | ![描画部品を用途別に分類した階層図](examples/gallery-4-parts.png) |
+| **対応表**　レイアウトの問題と修正方法を一覧にし、目視で確認する点も示します。 | **階層図**　図の作成に使える部品を、用途別に4つのグループに分けています。 |
 
-部品の一覧と使い分けは [SKILL.md](plugins/svg-infographic/skills/svg-infographic/SKILL.md#parts-library-scriptssvgpartspy) にあります（英語）。
+ほかに描ける図や部品の使い分けは、[スキルの説明（英語）](plugins/svg-infographic/skills/svg-infographic/SKILL.md#parts-library-scriptssvgpartspy)を参照してください。
 
-## 部品集を直接使う
+## 読みやすい図に仕上げる工夫
 
-部品集はスキルを使わずにも使えます。
+- **伝えたいことを見出しにする。** たとえば「注文処理」なら、「注文を書き込むのは API だけ」と書くと、図のどこに注目すればよいかがわかります。本文でも用語を統一し、同じ意味には同じ色を使います。
+- **実際の表示を確かめる。** 描いた SVG をブラウザで開き、文字が枠からはみ出していないか、矢印とラベルが重なっていないかを調べます。問題があれば描き直し、最後に PNG で余白や配置を確認します。
+- **日本語のまとまりを保って改行する。** 説明文は枠の幅に合わせて折り返します。句読点や助詞の後を優先し、カタカナの単語やひと続きの英数字はまとめて扱います。
+- **色をまとめて変更する。** たとえばテーマに `{"PRIMARY": "#7C3AED"}` を指定すると、各部品のメインカラーと対応する背景色を一括で変更できます。
+
+## Python から図を描く
+
+同梱の描画ライブラリ `svgparts` は、Python スクリプトからも利用できます。次の例はリポジトリのルートで実行します。
 
 ```python
 import sys
 sys.path.insert(0, "plugins/svg-infographic/skills/svg-infographic/scripts")
 from svgparts import Slide, C, FlowStep
 
-s = Slide("図のタイトル", "図の内容を一文で")
-s.header("結論を書いた見出し", "補足")
+s = Slide("申し込みの流れ", "受付から結果通知までの3ステップ")
+s.header("申し込み内容を確認してから、結果をメールで通知する")
 s.flow(120, [
-    FlowStep("受け付ける", "申し込みを受け取る"),
-    FlowStep("確かめる", "内容を確認する", C.PRIMARY),
-    FlowStep("知らせる", "結果をメールで送る", C.GREEN),
+    FlowStep("受付", "申し込みを受け取る"),
+    FlowStep("確認", "担当者が内容を確認する", C.PRIMARY),
+    FlowStep("通知", "結果をメールで送る", C.GREEN),
 ])
-s.render("out.png")   # out.svg も書き出し、問題があれば表示する
+s.render("out.png")  # 同じ場所に out.svg も保存し、レイアウトを検査する
 ```
 
-部品に渡す値は、タプルでも名前付き（`FlowStep`・`Actor` など）でも構いません。別の方法で作った SVG は `python3 svgparts.py check in.svg` で確かめられます。アイコンの一覧は `python3 svgparts.py icons icons.png` で描けます。
+各ステップは、例のように `FlowStep` を使っても、タプルで指定しても構いません。[描画ライブラリ](plugins/svg-infographic/skills/svg-infographic/scripts/svgparts.py)のあるディレクトリで `python3 svgparts.py check in.svg` を実行すると、手元の SVG を検査できます。`python3 svgparts.py icons icons.png` でアイコンの一覧も出力できます。
 
-## 必要なもの
+## 動作環境
 
-- Python 3（標準ライブラリだけを使います）
-- 描画と確認に使うブラウザ: Google Chrome・Chromium・Microsoft Edge のいずれか。見つからないときは、環境変数 `SVGPARTS_CHROME` に実行ファイルのパスを入れます。`SVGPARTS_CHROME_ARGS` で `--no-sandbox` などのオプションを渡せます
-- 日本語の文字には、ヒラギノ角ゴシック・游ゴシック・Noto Sans JP・Noto Sans CJK JP のいずれか
+- **Python 3** — 描画ライブラリは Python の標準ライブラリだけで動作します。
+- **ブラウザ** — PNG の出力とレイアウトの検査に Google Chrome、Chromium、Microsoft Edge のいずれかを使います。自動で見つからない場合は、環境変数 `SVGPARTS_CHROME` に実行ファイルのパスを指定してください。追加の起動オプションは `SVGPARTS_CHROME_ARGS` で指定できます。
+- **日本語フォント** — ヒラギノ角ゴシック、游ゴシック UI、Noto Sans JP、Noto Sans CJK JP のいずれかを使用してください。
 
 ## 開発
 
-```
+テストの実行と、README の表紙・ギャラリー画像の再生成は、リポジトリのルートで行います。
+
+```sh
 python3 -m unittest discover -s tests -v
 python3 examples/gen_examples.py
 ```
 
-テストは、全部品を既定の間隔で描いた図と `examples/` の画像すべてで、警告と問題が 0 件であることを確かめます。GitHub Actions では Ubuntu と Noto Sans CJK で動かします。
+テストでは、各部品を既定の設定で配置したときに警告が出ないことや、作例の SVG にレイアウトの問題がないことを確認します。GitHub Actions の実行環境は Ubuntu で、日本語フォントには Noto Sans CJK を使っています。
 
-## 貢献
+## 不具合の報告・機能の提案
 
-不具合の報告や部品の提案を歓迎します。Issue は日本語で書いても構いません。手順は [CONTRIBUTING.md](CONTRIBUTING.md)、変更の記録は [CHANGELOG.md](CHANGELOG.md) にあります（英語）。セキュリティの問題は、[SECURITY.md](SECURITY.md) のとおり非公開で報告してください。
+不具合の報告や部品の提案は、日本語でも受け付けています。詳しくは[開発に参加するには](CONTRIBUTING.md)と[変更履歴](CHANGELOG.md)をご覧ください。セキュリティ上の問題は、[報告手順](SECURITY.md)に沿って非公開でお知らせください。
 
 ## ライセンス
 

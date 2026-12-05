@@ -1,46 +1,53 @@
 # svg-infographic
 
+Turn a long read into an infographic you can understand at a glance. Paste an article, a proposal, or a chapter into Codex or Claude Code and ask for one figure. The skill finds the main idea, shows how the details connect, and delivers an editable SVG and a PNG.
+
 [日本語](README.ja.md)
 
-A [Claude Code](https://docs.claude.com/en/docs/claude-code) skill that draws business infographics as a single slide-ready SVG. Claude decides the message, draws the figure with a parts library, measures it in a headless browser with the real fonts, and fixes problems before handing over the SVG and PNG.
+[![Got a long read? Turn it into a diagram. Meeting notes become a visual summary of the pilot decision.](examples/intro.png)](examples/intro.svg)
 
-![Claude draws the slide, then measures it before you see it](examples/intro.png)
+## Try it
 
-Every image in this README was drawn with the skill. The script is [examples/gen_examples.py](examples/gen_examples.py).
+> “Turn this passage into one infographic. What should someone understand at a glance?”
+
+Paste the original text with your request. A comparison can show why two things differ, a timeline can explain how events unfolded, and a flow diagram can show how one step leads to the next.
 
 ## Install
 
-Run these two commands in Claude Code:
+### Codex
+
+Run in your terminal.
+
+```sh
+codex plugin marketplace add usuginus/svg-infographic
+codex plugin add svg-infographic@svg-infographic
+```
+
+Start a new Codex chat and ask for a figure.
+
+### Claude Code
 
 ```
 /plugin marketplace add usuginus/svg-infographic
 /plugin install svg-infographic@svg-infographic
 ```
 
-Then ask for a figure in plain words. The skill is used even if you do not name it:
-
-- "Diagram the processing flow in this design doc"
-- "Turn the comparison of these three options into a figure for a slide"
-- "Summarize the incident timeline and follow-up actions in one infographic"
-
-## Features
-
-- **Conclusion first**: the heading states what the viewer should take away, not the topic. Each slide carries one message.
-- **Measured, not guessed**: after rendering, the SVG is opened in a headless browser. Text that overflows or crosses a card edge, overlapping text, lines or arrows over text, arrows that enter a box, and shaded areas over text are reported and fixed.
-- **Literal wording**: no metaphors, one meaning per color, and no numbers that change over time.
-- **Text that wraps**: descriptions can be a single string and are wrapped to fit, in English and Japanese.
-- **Your colors**: pass a theme such as `{"PRIMARY": "#7C3AED"}` and every part follows it.
-
-## Gallery
+## What you can draw
 
 | | |
 |---|---|
-| ![Claude fixes the layout until the browser reports nothing](examples/gallery-1-sequence.png) | ![Every figure follows the same rules](examples/gallery-2-before-after.png) |
-| **Sequence diagram**: the check loop between you, Claude, the parts library, and the browser | **Before and after**: what changes when figures follow the skill's rules |
+| ![The assistant fixes layout issues found by the browser](examples/gallery-1-sequence.png) | ![Every figure follows the same rules](examples/gallery-2-before-after.png) |
+| **Sequence diagram**: the check loop between you, the assistant, the parts library, and the browser | **Before and after**: what changes when figures follow the skill's rules |
 | ![check() finds what an estimate of text width cannot](examples/gallery-3-check.png) | ![Every part belongs to one of four groups](examples/gallery-4-parts.png) |
 | **Table and rule row**: the problems the browser check reports, and what is still checked by eye | **Tree**: the parts of the library, grouped by what they draw |
 
 The full list of parts and when to use each one is in [SKILL.md](plugins/svg-infographic/skills/svg-infographic/SKILL.md#parts-library-scriptssvgpartspy).
+
+## How the layout is checked
+
+The parts library estimates text widths as it draws. Then a headless browser loads the SVG with the actual fonts and checks for overflow, overlapping labels, arrows crossing text, and other layout problems. The assistant revises the figure and inspects the rendered PNG for spacing and balance.
+
+Descriptions wrap in English and Japanese. Use a theme such as `{"PRIMARY": "#7C3AED"}` to apply your own colors across the figure. The [example generator](examples/gen_examples.py) draws the cover and gallery with the same parts library.
 
 ## Use the parts library directly
 
@@ -79,8 +86,10 @@ python3 examples/gen_examples.py
 The tests draw every part with its default spacing and every image in `examples/`, and require no warnings and no layout problems. GitHub Actions runs them on Ubuntu with Noto Sans CJK.
 
 ```
-.claude-plugin/marketplace.json          # marketplace definition
+.agents/plugins/marketplace.json         # Codex marketplace
+.claude-plugin/marketplace.json          # Claude Code marketplace
 plugins/svg-infographic/
+  .codex-plugin/plugin.json              # Codex plugin definition
   .claude-plugin/plugin.json             # plugin definition
   skills/svg-infographic/
     SKILL.md                             # steps and rules

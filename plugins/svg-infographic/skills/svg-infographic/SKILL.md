@@ -10,13 +10,13 @@ Renderers draw SVG differently, so **a figure is not done until it has been conv
 
 ## Steps
 
-1. **Decide the message**: Write, in one sentence, the conclusion the viewer should take away. Use it as the slide heading.
+1. **Decide the message**: Identify the reader and the question the figure should answer. Write the source’s answer in one sentence. Use it as the slide heading.
 2. **Pick the elements**: Choose the facts, steps, or comparison axes that support the conclusion. Put at most 3–5 items in one row. If there are more, ask the user whether to group them or split the figure.
 3. **Decide the layout**: Choose the arrangement that fits the content. Do not force it into a fixed template. "Figure types and sizes" below is only a guide.
 4. **Write the SVG**: Write a generator script in a temporary working directory using the parts library `scripts/svgparts.py` (see "Parts library"). Draw directly only what the library cannot, following the same color and weight rules.
 5. **Convert to PNG and check**: `Slide.render()` saves the SVG, uses a Chrome-family browser in headless mode to produce a PNG at 2× resolution, and then runs `check()`. `check()` opens the SVG in the browser and measures it with the real fonts. Fix every problem it prints (`CHECK ...`) and every `WARN ...` line, then render again. For an SVG written without the library, run `python3 scripts/svgparts.py render in.svg out.png` and `python3 scripts/svgparts.py check in.svg`.
    - `check()` reports text wider than its `max_width`, text outside the canvas or across the edge of a card or box, overlapping text, lines or arrows that cross or touch text, arrows that enter a box, and filled areas over text
-   - `check()` does not judge spacing or balance. Open the PNG as an image and also check that nothing is cramped, the empty space is not lopsided, and arrows, lines, and shadows are drawn
+   - Open the PNG at its intended display width, such as the width of a README column. Check that the main message catches the eye first, labels stay with their arrows or nodes, and glyphs, lines, and shadows render correctly. For multilingual output, inspect each version at that width. Revise and render again if reading requires zooming or guessing which label belongs where.
    - Set `SVGPARTS_CHROME_ARGS` to add browser flags (for example `--no-sandbox` where the sandbox is unavailable, such as CI)
    - The browser is searched for in this order: Google Chrome, Chromium, Microsoft Edge. If none is found, ask the user to set the environment variable `SVGPARTS_CHROME` to the browser's executable
    - Do not use macOS `sips` or `qlmanage` for conversion. `sips` renders only two weights (≤500 as regular, ≥600 as heavy) and shifts `text-anchor="middle"` text to the right. `qlmanage` crops to a square. Use `sips` only when no browser is available at all, and tell the user that weights and centering will be wrong
@@ -91,9 +91,9 @@ There are 24 icons: `user` `users` `building` `server` `database` `laptop` `ai` 
 
 - **One message per slide.** The heading states the conclusion, not the topic ("Cause: bookings spiked on Monday morning and the search server hit its CPU limit", not "Cause").
 - **Show the reading order with the layout.** Assume left to right, top to bottom. Place overview before detail, cause before effect.
-- **Use three levels of size, weight, and color for importance.** Heading → row heading → card heading → description, each smaller and lighter. Elements at the same level look the same.
+- **Set a clear visual hierarchy.** Give the main message the most emphasis. Keep headings inside examples smaller or lighter, and style elements of equal importance alike.
 - **Align.** Align left edges, top edges, and spacing. Cards in the same row have the same width and height. Laying them out with `columns()` aligns them automatically.
-- **Put related things close and unrelated things apart.** Spacing between cards (12px or more) and between rows (30px or more) is wider than line spacing inside a card (18–24px).
+- **Use whitespace to show what belongs together.** Keep a label close to its node and leave a larger gap before the next group. Reserve space around the title, inside cards, and between sections. If a row feels crowded, trim repeated wording or reflow it before reducing type or padding. When the format allows it, give the canvas more height.
 - **Give each color one meaning.** Orange is a problem, green is done or reached, blue is numbering and new items. Do not add other colors. Do not color things without a reason. An element drawn with an accent color also gets that color's light background (`tint()`), so the emphasis reads at a glance without adding colors.
 - **Use fewer words.** At most two lines of description per item. Write facts as short phrases, not sentences. Give numbers their units.
 - **Do not add decoration.** No gradients or heavy shadows. Use icons and diagrams only when the rules in the next section call for them.
@@ -140,12 +140,11 @@ There are 24 icons: `user` `users` `building` `server` `database` `laptop` `ai` 
 
 ## Wording
 
-- **Do not use metaphors.** Use literal wording, even if it takes more words.
-  - "Respond to the outage", not "fight the fire". "Decide who does what and in which order", not "direct traffic". "Speed up the slowest step", not "crush the bottleneck". "Two main features", not "two flagship pillars".
-  - Even if the source uses a metaphor such as "turbocharge", rewrite it in the figure as, for example, "halve the processing time".
-- Do not personify ("the system protected us") or blur degree ("quite", "significantly"). If there is a number, write the number.
-- Write the message you send with the figure by the same rules.
-- Write the text in the figure in the user's language.
+- Write for the intended reader in the requested language. Choose the terms, verbs, and sentence order a native technical writer in that field would use. For multilingual figures, draft each version from the same source facts and allow labels and line breaks to differ.
+- Paraphrase for brevity. Check the finished heading, labels, and arrows against the source: who acts, under what conditions, and with what outcome? Preserve negation, uncertainty, and any numbers or units that affect the conclusion. An arrow to a proposed step can imply approval even when its label is accurate.
+- For example, “After the staff trial, we’ll decide whether to invite customers” can become “Decide whether to invite customers” or 「顧客にも案内するか判断」 on the step after the trial. 「顧客に案内」 would turn an open decision into a commitment.
+- Use literal language. If the source says “turbocharge processing,” write “speed up processing.” Give a measured improvement only when the source supplies it.
+- Apply the same wording rules to the message that accompanies the figure.
 
 ## Figure types and sizes
 

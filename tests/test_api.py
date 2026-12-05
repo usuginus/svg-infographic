@@ -60,6 +60,18 @@ class MetadataTest(unittest.TestCase):
         self.assertEqual(market["metadata"]["version"], plugin["version"])
         self.assertEqual(market["plugins"][0]["version"], plugin["version"])
 
+    def test_codex_marketplace_points_to_shared_skill(self):
+        with open(os.path.join(ROOT, ".agents", "plugins", "marketplace.json"), encoding="utf-8") as f:
+            entry, = json.load(f)["plugins"]
+        directory = os.path.join(ROOT, entry["source"]["path"])
+        with open(os.path.join(directory, ".codex-plugin", "plugin.json"), encoding="utf-8") as f:
+            codex = json.load(f)
+        with open(os.path.join(directory, ".claude-plugin", "plugin.json"), encoding="utf-8") as f:
+            claude = json.load(f)
+        self.assertEqual(entry["name"], codex["name"])
+        self.assertEqual(codex["version"], claude["version"])
+        self.assertTrue(os.path.isfile(os.path.join(directory, codex["skills"], entry["name"], "SKILL.md")))
+
     def test_released_version_has_a_changelog_entry(self):
         with open(os.path.join(ROOT, "plugins", "svg-infographic", ".claude-plugin", "plugin.json"),
                   encoding="utf-8") as f:

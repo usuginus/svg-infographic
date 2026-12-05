@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" font-family="'Hiragino Sans', 'Yu Gothic UI', 'Noto Sans JP', 'Noto Sans CJK JP', system-ui, sans-serif" role="img" aria-label="注文設計の説明文を例に、画面から API、データベースへの流れを示す。API だけが注文を書き込むことが、図から読み取れる。">
+<title>長い文章を、ひと目でつかめる一枚に</title>
+<defs><filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#0F172A" flood-opacity="0.07"/></filter></defs>
+<rect width="960" height="540" fill="#F8FAFC"/>
+<text x="24.0" y="52.0" font-size="34" font-weight="600" fill="#1E293B" text-anchor="start">長い文章を、ひと目でつかめる一枚に</text>
+<text x="24.0" y="87.0" font-size="18" font-weight="400" fill="#64748B" text-anchor="start">Codex や Claude Code に文章を渡して「図にして」と頼むだけ。</text>
+<rect x="24.0" y="121.0" width="283.0" height="197.0" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" filter="url(#sh)" data-part="box"/>
+<g transform="translate(42.0,136.0) scale(0.9167)" fill="none" stroke="#64748B" stroke-width="1.91" stroke-linecap="round" stroke-linejoin="round"><path d="M6,2.5 H14 L19,7.5 V21.5 H6 Z"/><path d="M14,2.5 V7.5 H19 M9,12.5 H16 M9,16.5 H16"/></g>
+<text x="72.0" y="154.0" font-size="16" font-weight="600" fill="#1E293B" text-anchor="start">渡す文章</text>
+<text x="42.0" y="193.0" font-size="13" font-weight="400" fill="#1E293B" text-anchor="start" data-maxw="249.0">利用者が画面で注文を確定すると、</text>
+<text x="42.0" y="218.0" font-size="13" font-weight="400" fill="#1E293B" text-anchor="start" data-maxw="249.0">画面から API に注文内容が送られる。</text>
+<text x="42.0" y="243.0" font-size="13" font-weight="400" fill="#1E293B" text-anchor="start" data-maxw="249.0">注文データを保存する処理は API に</text>
+<text x="42.0" y="268.0" font-size="13" font-weight="400" fill="#1E293B" text-anchor="start" data-maxw="249.0">まとめ、画面からは直接書き込まない。</text>
+<path d="M317.0,218.0 L355.0,218.0 M349.2,222.0 L355.0,218.0 L349.2,214.0" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" data-part="arrow"/>
+<rect x="365.0" y="121.0" width="571.0" height="197.0" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="1" filter="url(#sh)" data-part="box"/>
+<text x="387.0" y="153.0" font-size="15" font-weight="600" fill="#2563EB" text-anchor="start">できあがる図</text>
+<text x="387.0" y="193.0" font-size="24" font-weight="600" fill="#1E293B" text-anchor="start">注文を書き込むのは API だけ</text>
+<rect x="387.0" y="237.0" width="107.0" height="48.0" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" data-part="box"/>
+<g transform="translate(395.5,250.0) scale(0.9167)" fill="none" stroke="#64748B" stroke-width="1.91" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="5" width="15" height="10.5" rx="1.5"/><path d="M2,19 H22"/></g>
+<text x="425.5" y="266.4" font-size="15" font-weight="600" fill="#1E293B" text-anchor="start" data-maxw="61.0">注文画面</text>
+<rect x="594.0" y="237.0" width="89.0" height="48.0" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" data-part="box"/>
+<g transform="translate(609.9,250.0) scale(0.9167)" fill="none" stroke="#64748B" stroke-width="1.91" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><circle cx="7" cy="7.5" r="0.9" fill="#64748B" stroke="none"/><circle cx="7" cy="16.5" r="0.9" fill="#64748B" stroke="none"/><path d="M11,7.5 H17 M11,16.5 H17"/></g>
+<text x="639.9" y="266.4" font-size="15" font-weight="600" fill="#1E293B" text-anchor="start" data-maxw="43.0">API</text>
+<rect x="784.0" y="237.0" width="129.0" height="48.0" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" data-part="box"/>
+<g transform="translate(804.3,250.0) scale(0.9167)" fill="none" stroke="#64748B" stroke-width="1.91" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4,5.5 V18.5 C4,20.2 7.6,21.5 12,21.5 C16.4,21.5 20,20.2 20,18.5 V5.5"/><path d="M4,12 C4,13.7 7.6,15 12,15 C16.4,15 20,13.7 20,12"/></g>
+<text x="834.3" y="266.4" font-size="15" font-weight="600" fill="#1E293B" text-anchor="start" data-maxw="83.0">注文 DB</text>
+<path d="M500.0,261.0 L588.0,261.0 M582.2,265.0 L588.0,261.0 L582.2,257.0" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" data-part="arrow"/>
+<text x="544.0" y="253.0" font-size="12" font-weight="400" fill="#64748B" text-anchor="middle">注文を送る</text>
+<path d="M689.0,261.0 L778.0,261.0 M772.2,265.0 L778.0,261.0 L772.2,257.0" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" data-part="arrow"/>
+<text x="733.5" y="253.0" font-size="12" font-weight="400" fill="#64748B" text-anchor="middle">書き込む</text>
+<text x="24.0" y="363.0" font-size="15" font-weight="600" fill="#1E293B" text-anchor="start" data-maxw="912.0">描いた後も、検査・修正・再利用ができる</text>
+<rect x="24.0" y="383.0" width="292.0" height="104.0" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" filter="url(#sh)" data-part="box"/>
+<g transform="translate(41.0,398.5) scale(0.9167)" fill="none" stroke="#64748B" stroke-width="1.91" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5,15.5 L21,21"/></g>
+<text x="71.0" y="416.0" font-size="15" font-weight="600" fill="#1E293B" text-anchor="start">ブラウザで実測</text>
+<text x="41.0" y="446.0" font-size="13" font-weight="400" fill="#64748B" text-anchor="start">実際のフォントで文字幅を測り、</text>
+<text x="41.0" y="466.0" font-size="13" font-weight="400" fill="#64748B" text-anchor="start">はみ出しや矢印との重なりを検出。</text>
+<rect x="334.0" y="383.0" width="292.0" height="104.0" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" filter="url(#sh)" data-part="box"/>
+<g transform="translate(351.0,398.5) scale(0.9167)" fill="none" stroke="#64748B" stroke-width="1.91" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3" width="7" height="6" rx="1.5"/><rect x="14.5" y="9" width="7" height="6" rx="1.5"/><rect x="2.5" y="15" width="7" height="6" rx="1.5"/><path d="M9.5,6 H12 V12 H14.5 M12,12 V18 H9.5"/></g>
+<text x="381.0" y="416.0" font-size="15" font-weight="600" fill="#1E293B" text-anchor="start">問題があれば描き直す</text>
+<text x="351.0" y="446.0" font-size="13" font-weight="400" fill="#64748B" text-anchor="start">AI が描画コードを修正して再検査。</text>
+<text x="351.0" y="466.0" font-size="13" font-weight="400" fill="#64748B" text-anchor="start">余白とバランスは PNG で確認。</text>
+<rect x="644.0" y="383.0" width="292.0" height="104.0" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" filter="url(#sh)" data-part="box"/>
+<g transform="translate(661.0,398.5) scale(0.9167)" fill="none" stroke="#64748B" stroke-width="1.91" stroke-linecap="round" stroke-linejoin="round"><path d="M6,2.5 H14 L19,7.5 V21.5 H6 Z"/><path d="M14,2.5 V7.5 H19 M9,12.5 H16 M9,16.5 H16"/></g>
+<text x="691.0" y="416.0" font-size="15" font-weight="600" fill="#1E293B" text-anchor="start">編集用と共有用を出力</text>
+<text x="661.0" y="446.0" font-size="13" font-weight="400" fill="#64748B" text-anchor="start">SVG は文字や位置を後から編集。</text>
+<text x="661.0" y="466.0" font-size="13" font-weight="400" fill="#64748B" text-anchor="start">PNG はスライドや Slack に貼れる。</text>
+<text x="24.0" y="522.0" font-size="12" font-weight="400" fill="#64748B" text-anchor="start">うすぎぬ「Claude Code ですばやくきれいなインフォグラフィックを作る」の例をもとに再構成</text>
+</svg>
