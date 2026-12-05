@@ -2,7 +2,7 @@
 
 [日本語](README.ja.md)
 
-A [Claude Code](https://docs.claude.com/en/docs/claude-code) skill that draws business infographics as a single slide-ready SVG. Claude decides the message, draws the figure with a parts library, measures it in a headless browser with the real fonts, and fixes problems before handing over the SVG and PNG.
+A Codex and [Claude Code](https://docs.claude.com/en/docs/claude-code) skill that draws business infographics as a single slide-ready SVG. The assistant decides the message, draws the figure with a parts library, measures it in a headless browser with the real fonts, and fixes problems before handing over the SVG and PNG.
 
 ![Claude draws the slide, then measures it before you see it](examples/intro.png)
 
@@ -10,7 +10,18 @@ Every image in this README was drawn with the skill. The script is [examples/gen
 
 ## Install
 
-Run these two commands in Claude Code:
+### Codex
+
+Run in your terminal.
+
+```sh
+codex plugin marketplace add usuginus/svg-infographic
+codex plugin add svg-infographic@svg-infographic
+```
+
+Start a new Codex chat and ask for a figure. Rendering requires Python 3 and Chrome, Chromium, or Edge.
+
+### Claude Code
 
 ```
 /plugin marketplace add usuginus/svg-infographic
@@ -79,8 +90,10 @@ python3 examples/gen_examples.py
 The tests draw every part with its default spacing and every image in `examples/`, and require no warnings and no layout problems. GitHub Actions runs them on Ubuntu with Noto Sans CJK.
 
 ```
-.claude-plugin/marketplace.json          # marketplace definition
+.agents/plugins/marketplace.json         # Codex marketplace
+.claude-plugin/marketplace.json          # Claude Code marketplace
 plugins/svg-infographic/
+  .codex-plugin/plugin.json              # Codex plugin definition
   .claude-plugin/plugin.json             # plugin definition
   skills/svg-infographic/
     SKILL.md                             # steps and rules

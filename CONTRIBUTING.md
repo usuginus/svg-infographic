@@ -54,7 +54,7 @@ The look of a figure can change in a minor release; the code that draws it keeps
 ## Releases
 
 1. Move the `[Unreleased]` entries in `CHANGELOG.md` under a new version heading with the date.
-2. Set `version` in `.claude-plugin/marketplace.json` (both places) and `plugins/svg-infographic/.claude-plugin/plugin.json`. The tests check that they match and that the changelog has the version.
+2. Set `version` in `.claude-plugin/marketplace.json` (both places) and both plugin manifests (`.claude-plugin/plugin.json` and `.codex-plugin/plugin.json` under `plugins/svg-infographic/`). The tests check that they match and that the changelog has the version.
 3. Merge, then create a GitHub release `vX.Y.Z` from `main` with the changelog entry as the notes.
 
 ## Pull requests

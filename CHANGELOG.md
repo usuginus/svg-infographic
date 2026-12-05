@@ -5,6 +5,7 @@ All notable changes to this project are recorded here. The format follows [Keep 
 ## [Unreleased]
 
 ### Added
+- Codex marketplace installation from the GitHub repository using the shared infographic skill.
 - `svgparts.__all__` and `CHECK_KINDS`, which define the public API and the kinds of problems `check()` reports.
 - Tests that record the public API signatures and keep the plugin and marketplace versions in step.
 - This changelog and a compatibility policy in CONTRIBUTING.md.

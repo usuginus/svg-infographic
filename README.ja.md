@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-業務のインフォグラフィックを、スライドにそのまま貼れる 1 枚の SVG で描く [Claude Code](https://docs.claude.com/en/docs/claude-code) のスキルです。Claude が伝えることを決め、部品集で図を描き、実際のフォントでヘッドレスブラウザに測らせて問題を直してから、SVG と PNG を渡します。
+業務のインフォグラフィックを、スライドにそのまま貼れる 1 枚の SVG で描く Codex と [Claude Code](https://docs.claude.com/en/docs/claude-code) のスキルです。伝えたい結論を決め、部品集で図を描き、実際のフォントでヘッドレスブラウザに測らせて問題を直してから、SVG と PNG を渡します。
 
 ![Claude が図を描き、見せる前に実寸で確かめる](examples/intro-ja.png)
 
@@ -10,7 +10,18 @@
 
 ## 導入
 
-Claude Code で次の 2 つを実行します。
+### Codex
+
+ターミナルで次のコマンドを実行します。
+
+```sh
+codex plugin marketplace add usuginus/svg-infographic
+codex plugin add svg-infographic@svg-infographic
+```
+
+Codex の新しいチャットで図解を依頼します。描画には Python 3 と Chrome・Chromium・Edge のいずれかが必要です。
+
+### Claude Code
 
 ```
 /plugin marketplace add usuginus/svg-infographic
