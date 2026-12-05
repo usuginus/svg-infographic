@@ -14,35 +14,75 @@ def done(s, name):
     print(s.render(os.path.join(HERE, f"{name}.png")))
 
 
-# ---- Intro: how the skill works ----
-s = Slide("How svg-infographic works", "Codex or Claude Code decides the message, draws with a parts library, measures the result "
-          "in a browser, and hands over the SVG and PNG")
-s.header("Codex or Claude Code checks the layout before delivery", "svg-infographic")
-s.section(84, "From your request to a checked figure")
-w, xs = s.chain(104, [
-    ("document", "Decide", "One conclusion as the heading", None),
-    ("workflow", "Lay out", "Pick the figure type that fits", None),
-    ("container", "Draw", "Parts fix colors, sizes, and weights", None),
-    ("search", "Measure", "Real fonts in a headless browser", C.PRIMARY),
-    ("check", "Deliver", "SVG and PNG, ready for slides", C.GREEN),
-], h=112)
-draw_x, measure_x = xs[2] + w / 2, xs[3] + w / 2
-s.elbow([(measure_x, 222), (measure_x, 250), (draw_x, 250), (draw_x, 222)], C.PRIMARY)
-s.text((draw_x + measure_x) / 2, 272, "Problems found: fix and render again", 12, C.PRIMARY, 500, "middle",
-       max_width=s.W - 2 * s.M)
-s.section(312, "What every figure gets")
-cw, cxs = s.columns(3, 12)
-for x, (icon, title, desc) in zip(cxs, [
-    ("flag", "Conclusion first", "The heading states what the viewer should take away, not the topic."),
-    ("search", "Measured, not guessed", "Overflow, overlaps, and arrows over text are found with the real fonts."),
-    ("document", "Literal wording", "No metaphors. One meaning per color. Numbers that change over time stay out."),
-]):
-    s.card(x, 328, cw, 130)
-    s.titled(x + s.PAD, 362, icon, title)
-    s.paragraph(x + s.PAD, 392, cw - 2 * s.PAD, desc, 13, C.SUB, max_lines=3)
-s.text(s.M, 496, "Ask for a figure in plain words. The skill is used even if you do not name it.", 13, C.SUB,
-       max_width=s.W - 2 * s.M)
-done(s, "intro")
+def cover(filename, *, headline, subtitle, description, font, headline_size, notes_title, notes,
+          decision_label, decision, detail, steps, prompt, formats):
+    s = Slide(headline, description, width=1120, height=680)
+    s.text(42, 46, "svg-infographic", 22, C.PRIMARY, 600)
+    s.text(1078, 46, "Codex   /   Claude Code", 16, C.SUB, 500, "end")
+    s.line(42, 70, 1078, 70)
+    s.raw(f'<g font-family="{font}">')
+    s.text(40, 145, headline, headline_size, C.TEXT, max_width=1048)
+    s.raw("</g>")
+    s.text(42, 187, subtitle, 18, C.SUB, max_width=1048)
+
+    s.titled(42, 282, "document", notes_title, 18)
+    for i, line in enumerate(notes):
+        s.text(42, 327 + 31 * i, line, 18, C.SUB, max_width=345)
+
+    s.card(428, 241, 650, 342, border=C.LINE)
+    s.text(464, 284, decision_label, 15, C.PRIMARY, 600)
+    s.text(464, 342, decision, 32, C.TEXT, 500, max_width=578)
+    s.text(464, 380, detail, 21, C.SUB, max_width=578)
+
+    # The solid line shows the agreed plan. Customer rollout is still open.
+    s.line(534, 462, 753, 462, C.PRIMARY, 3)
+    s.raw(f'<path d="M753 462H972" fill="none" stroke="{C.ARROW}" stroke-width="3" stroke-dasharray="6 7"/>')
+    for x, icon, (title, sub) in zip((534, 753, 972), ("users", "document", "flag"), steps):
+        color, fill = (C.SUB, C.BG) if icon == "flag" else (C.PRIMARY, C.PRIMARY_BG)
+        s.raw(f'<circle cx="{x}" cy="462" r="26" fill="{fill}" stroke="{color}" stroke-width="2"/>')
+        s.icon(icon, x - 12, 450, 24, color)
+        s.text(x, 520, title, 20, C.TEXT, 600, "middle")
+        s.text(x, 550, sub, 15, C.SUB, 400, "middle")
+
+    s.line(42, 617, 1078, 617)
+    s.text(42, 653, prompt, 19, C.TEXT, 500)
+    s.text(1078, 653, formats, 17, C.SUB, 500, "end")
+    s.render(os.path.join(HERE, filename))
+    if s.warnings or s.issues:
+        raise SystemExit(1)
+
+
+cover(
+    "intro.png", headline="Got a long read? Turn it into a diagram.",
+    subtitle="Give your agent an article, a spec, or a page of notes. See how the main ideas fit together.",
+    description="The team will run an internal pilot and review feedback before deciding whether to invite customers.",
+    font="Georgia, Times New Roman, serif", headline_size=48, notes_title="Meeting notes",
+    notes=["We discussed opening the pilot", "to all customers at once. Support",
+           "wanted to see what questions", "came up first, so we agreed to",
+           "start with our own team. After", "the trial, we’ll review the feedback",
+           "and decide whether to invite", "customers to join."],
+    decision_label="THE NOTES IN ONE DIAGRAM", decision="Pilot internally first.",
+    detail="Customer rollout depends on the feedback.",
+    steps=[("Internal pilot", "Try it with the team"), ("Review feedback", "Read trial responses"),
+           ("Expand?", "Decide after review")],
+    prompt="Try svg-infographic with your next long read.", formats="You get an editable SVG and a PNG to share.",
+)
+
+cover(
+    "intro-ja.png", headline="その長い文章、一枚の図にしませんか。",
+    subtitle="記事も、設計書も、議事録も。要点と、そのつながりがひと目でわかります。",
+    description="まずは社内で試す。顧客にも案内するかどうかは、試用した社員の声を聞いてから判断する。",
+    font="Hiragino Mincho ProN, Yu Mincho, Noto Serif CJK JP, serif", headline_size=48, notes_title="会議メモ",
+    notes=["新機能を最初から全顧客に案内する案も", "出た。サポート担当からは、どんな",
+           "問い合わせが来るか、先に把握したい", "との意見があった。",
+           "そこで、まずは社内で試すことにした。", "顧客にも案内するかは、使った社員の",
+           "声を聞いてから決める。"],
+    decision_label="この議事録を図にすると", decision="まずは社内で試す",
+    detail="顧客への案内は、試用した社員の声を聞いてから決める。",
+    steps=[("社内で試用", "社員が新機能を使う"), ("感想を集める", "疑問や使いにくい点を確認"),
+           ("顧客にも案内する？", "試用後に判断")],
+    prompt="読みたい文章を貼って、「図にして」と頼むだけ。", formats="編集できる SVG と共有用の PNG が生成されます。",
+)
 
 
 # ---- Gallery 1: the check loop as a sequence diagram ----
@@ -142,32 +182,3 @@ for x, parts in zip(gxs, [
 s.text(s.M, y + 256, "Each part fixes its colors, sizes, and spacing, and warns when its text may not fit.", 13, C.SUB,
        max_width=s.W - 2 * s.M)
 done(s, "gallery-4-parts")
-
-
-# ---- Intro in Japanese (README.ja.md) ----
-s = Slide("svg-infographic の仕組み", "Codex / Claude Code が伝えることを決め、部品集で描き、ブラウザで実寸を測ってから SVG と PNG を渡す")
-s.header("Codex / Claude Code が図を描き、実寸で確かめる", "svg-infographic")
-s.section(84, "依頼から、確かめた図ができるまで")
-w, xs = s.chain(104, [
-    ("document", "決める", "結論を 1 つ見出しにする", None),
-    ("workflow", "並べる", "内容に合う図の型を選ぶ", None),
-    ("container", "描く", "部品が色・大きさ・太さをそろえる", None),
-    ("search", "測る", "実際のフォントでブラウザが測る", C.PRIMARY),
-    ("check", "渡す", "SVG と PNG をスライドへ", C.GREEN),
-], h=112)
-draw_x, measure_x = xs[2] + w / 2, xs[3] + w / 2
-s.elbow([(measure_x, 222), (measure_x, 250), (draw_x, 250), (draw_x, 222)], C.PRIMARY)
-s.text((draw_x + measure_x) / 2, 272, "問題があれば直して描き直す", 12, C.PRIMARY, 500, "middle", max_width=s.W - 2 * s.M)
-s.section(312, "どの図にも効くこと")
-cw, cxs = s.columns(3, 12)
-for x, (icon, title, desc) in zip(cxs, [
-    ("flag", "結論が先", "見出しには、見た人に持ち帰ってほしい結論を書く。話題の名前は書かない。"),
-    ("search", "推測でなく実測", "はみ出し・重なり・文字にかかる矢印を、実際のフォントで見つける。"),
-    ("document", "文字どおりの言葉", "比喩を使わない。1 色に 1 つの意味。時期で変わる数値は載せない。"),
-]):
-    s.card(x, 328, cw, 130)
-    s.titled(x + s.PAD, 362, icon, title)
-    s.paragraph(x + s.PAD, 392, cw - 2 * s.PAD, desc, 13, C.SUB, max_lines=3)
-s.text(s.M, 496, "図にしたい内容を、ふだんの言葉で頼むだけ。スキル名を指定しなくても使われる。", 13, C.SUB,
-       max_width=s.W - 2 * s.M)
-done(s, "intro-ja")
