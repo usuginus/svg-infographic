@@ -4,6 +4,8 @@ All notable changes to this project are recorded here. The format follows [Keep 
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-06
+
 ### Added
 - Codex marketplace installation from the GitHub repository using the shared infographic skill.
 - `svgparts.__all__` and `CHECK_KINDS`, which define the public API and the kinds of problems `check()` reports.
@@ -63,5 +65,6 @@ All notable changes to this project are recorded here. The format follows [Keep 
 ### Added
 - The svg-infographic skill and the svgparts parts library.
 
-[Unreleased]: https://github.com/usuginus/svg-infographic/compare/v1.4.0...HEAD
+[Unreleased]: https://github.com/usuginus/svg-infographic/compare/v1.5.0...HEAD
+[1.5.0]: https://github.com/usuginus/svg-infographic/releases/tag/v1.5.0
 [1.4.0]: https://github.com/usuginus/svg-infographic/releases/tag/v1.4.0
