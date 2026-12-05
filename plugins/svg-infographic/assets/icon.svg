@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>Text lines branching into a diagram</title>
+  <rect x="2" y="2" width="124" height="124" rx="27" fill="#193653"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M25 34h43M25 48h29M25 62h18" stroke="#fff" stroke-width="7"/>
+    <path d="M42 91h13q9 0 15-10l10-17q5-8 13-8h6M60 89q8 4 17 4h22" stroke="#75DDD5" stroke-width="6"/>
+  </g>
+  <circle cx="35" cy="91" r="11" fill="#fff"/>
+  <rect x="89" y="46" width="20" height="20" rx="5" fill="#75DDD5"/>
+  <rect x="89" y="83" width="20" height="20" rx="5" fill="#75DDD5"/>
+</svg>

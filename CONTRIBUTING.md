@@ -64,3 +64,17 @@ The look of a figure can change in a minor release; the code that draws it keeps
 - Images in pull requests and examples must not contain real customer data or anything confidential.
 
 By contributing, you agree that your contribution is licensed under the [MIT License](LICENSE).
+
+## Package the Codex directory submission
+
+From the repository root, run the following command after committing the listing
+changes. It packages the Codex manifest, icon, and skill from the selected commit
+and includes the MIT license from the working tree.
+
+```sh
+git archive --format=zip --output=svg-infographic.zip --add-file=LICENSE HEAD:plugins/svg-infographic .codex-plugin assets skills
+```
+
+Extract the ZIP into an empty plugin directory and install that copy through a
+local Codex marketplace. Render a figure and inspect its SVG and PNG before
+uploading the ZIP to the Plugins dashboard as a desktop-only skills package.
