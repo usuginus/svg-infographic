@@ -2,9 +2,9 @@
 
 [日本語](README.ja.md)
 
-A Codex and [Claude Code](https://docs.claude.com/en/docs/claude-code) skill that draws business infographics as a single slide-ready SVG. The assistant decides the message, draws the figure with a parts library, measures it in a headless browser with the real fonts, and fixes problems before handing over the SVG and PNG.
+A skill for [Codex](https://developers.openai.com/codex/) and [Claude Code](https://docs.claude.com/en/docs/claude-code) that draws business infographics as a single slide-ready SVG. The assistant decides the message, draws the figure with a parts library, measures it in a headless browser with the real fonts, and fixes problems before handing over the SVG and PNG.
 
-![Claude draws the slide, then measures it before you see it](examples/intro.png)
+![Codex or Claude Code checks the layout before delivery](examples/intro.png)
 
 Every image in this README was drawn with the skill. The script is [examples/gen_examples.py](examples/gen_examples.py).
 
@@ -28,7 +28,9 @@ Start a new Codex chat and ask for a figure. Rendering requires Python 3 and Chr
 /plugin install svg-infographic@svg-infographic
 ```
 
-Then ask for a figure in plain words. The skill is used even if you do not name it:
+## Usage
+
+Ask for a figure in plain words. The skill is used even if you do not name it:
 
 - "Diagram the processing flow in this design doc"
 - "Turn the comparison of these three options into a figure for a slide"
@@ -46,8 +48,8 @@ Then ask for a figure in plain words. The skill is used even if you do not name 
 
 | | |
 |---|---|
-| ![Claude fixes the layout until the browser reports nothing](examples/gallery-1-sequence.png) | ![Every figure follows the same rules](examples/gallery-2-before-after.png) |
-| **Sequence diagram**: the check loop between you, Claude, the parts library, and the browser | **Before and after**: what changes when figures follow the skill's rules |
+| ![The assistant fixes layout issues found by the browser](examples/gallery-1-sequence.png) | ![Every figure follows the same rules](examples/gallery-2-before-after.png) |
+| **Sequence diagram**: the check loop between you, the assistant, the parts library, and the browser | **Before and after**: what changes when figures follow the skill's rules |
 | ![check() finds what an estimate of text width cannot](examples/gallery-3-check.png) | ![Every part belongs to one of four groups](examples/gallery-4-parts.png) |
 | **Table and rule row**: the problems the browser check reports, and what is still checked by eye | **Tree**: the parts of the library, grouped by what they draw |
 

@@ -2,9 +2,9 @@
 
 [English](README.md)
 
-業務のインフォグラフィックを、スライドにそのまま貼れる 1 枚の SVG で描く Codex と [Claude Code](https://docs.claude.com/en/docs/claude-code) のスキルです。伝えたい結論を決め、部品集で図を描き、実際のフォントでヘッドレスブラウザに測らせて問題を直してから、SVG と PNG を渡します。
+業務のインフォグラフィックを、スライドにそのまま貼れる 1 枚の SVG で描く [Codex](https://developers.openai.com/codex/) / [Claude Code](https://docs.claude.com/en/docs/claude-code) のスキルです。伝えたい結論を決め、部品集で図を描き、実際のフォントでヘッドレスブラウザに測らせて問題を直してから、SVG と PNG を渡します。
 
-![Claude が図を描き、見せる前に実寸で確かめる](examples/intro-ja.png)
+![Codex / Claude Code が図を描き、実寸で確かめる](examples/intro-ja.png)
 
 この README の画像は、すべてこのスキルで描いています。描くスクリプトは [examples/gen_examples.py](examples/gen_examples.py) です。
 
@@ -28,7 +28,9 @@ Codex の新しいチャットで図解を依頼します。描画には Python 
 /plugin install svg-infographic@svg-infographic
 ```
 
-あとは、図にしたい内容をふだんの言葉で頼むだけです。スキル名を指定しなくても使われます。
+## 使い方
+
+図にしたい内容をふだんの言葉で頼むだけです。スキル名を指定しなくても使われます。
 
 - 「この設計書の処理の流れを図解して」
 - 「3 つの案の比較を、スライドに貼れる図にして」
@@ -50,8 +52,8 @@ Codex の新しいチャットで図解を依頼します。描画には Python 
 
 | | |
 |---|---|
-| ![Claude fixes the layout until the browser reports nothing](examples/gallery-1-sequence.png) | ![Every figure follows the same rules](examples/gallery-2-before-after.png) |
-| **シーケンス図**: あなた・Claude・部品集・ブラウザの間で、問題が無くなるまで直す流れ | **変更前後**: スキルの規則に従うと、図の何が変わるか |
+| ![ブラウザが検出したレイアウトの問題をアシスタントが直す](examples/gallery-1-sequence.png) | ![Every figure follows the same rules](examples/gallery-2-before-after.png) |
+| **シーケンス図**: 利用者・アシスタント・部品集・ブラウザの間で、問題が無くなるまで直す流れ | **変更前後**: スキルの規則に従うと、図の何が変わるか |
 | ![check() finds what an estimate of text width cannot](examples/gallery-3-check.png) | ![Every part belongs to one of four groups](examples/gallery-4-parts.png) |
 | **表と条件の行**: ブラウザでの確認が見つける問題と、目で見て確かめること | **階層図**: 部品集の部品を、描くものごとに 4 つに分けたもの |
 

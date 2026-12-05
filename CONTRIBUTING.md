@@ -32,7 +32,7 @@ The parts library is `plugins/svg-infographic/skills/svg-infographic/scripts/svg
 
 ## Changing the rules in SKILL.md
 
-`SKILL.md` is what Claude reads. Write rules as plain instructions, and give a literal example when a rule could be misread. The wording rules apply to the skill's own text as well: no metaphors, and no numbers that change over time.
+`SKILL.md` contains the instructions that Codex and Claude Code follow. Write rules as plain instructions, and give a literal example when a rule could be misread. The wording rules apply to the skill's own text as well: no metaphors, and no numbers that change over time.
 
 ## Compatibility
 

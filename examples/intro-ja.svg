@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" font-family="'Hiragino Sans', 'Yu Gothic UI', 'Noto Sans JP', 'Noto Sans CJK JP', system-ui, sans-serif" role="img" aria-label="Claude が伝えることを決め、部品集で描き、ブラウザで実寸を測ってから SVG と PNG を渡す">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" font-family="'Hiragino Sans', 'Yu Gothic UI', 'Noto Sans JP', 'Noto Sans CJK JP', system-ui, sans-serif" role="img" aria-label="Codex / Claude Code が伝えることを決め、部品集で描き、ブラウザで実寸を測ってから SVG と PNG を渡す">
 <title>svg-infographic の仕組み</title>
 <defs><filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#0F172A" flood-opacity="0.07"/></filter></defs>
 <rect width="960" height="540" fill="#F8FAFC"/>
-<text x="24.0" y="42.0" font-size="20" font-weight="600" fill="#1E293B" text-anchor="start" data-maxw="692.0">Claude が図を描き、見せる前に実寸で確かめる</text>
+<text x="24.0" y="42.0" font-size="20" font-weight="600" fill="#1E293B" text-anchor="start" data-maxw="692.0">Codex / Claude Code が図を描き、実寸で確かめる</text>
 <text x="936.0" y="42.0" font-size="12" font-weight="400" fill="#64748B" text-anchor="end">svg-infographic</text>
 <text x="24.0" y="84.0" font-size="15" font-weight="600" fill="#1E293B" text-anchor="start" data-maxw="912.0">依頼から、確かめた図ができるまで</text>
 <rect x="24.0" y="104.0" width="147.2" height="112.0" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" filter="url(#sh)" data-part="box"/>

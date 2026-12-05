@@ -15,9 +15,9 @@ def done(s, name):
 
 
 # ---- Intro: how the skill works ----
-s = Slide("How svg-infographic works", "Claude decides the message, draws with a parts library, measures the result "
+s = Slide("How svg-infographic works", "Codex or Claude Code decides the message, draws with a parts library, measures the result "
           "in a browser, and hands over the SVG and PNG")
-s.header("Claude draws the slide, then measures it before you see it", "svg-infographic")
+s.header("Codex or Claude Code checks the layout before delivery", "svg-infographic")
 s.section(84, "From your request to a checked figure")
 w, xs = s.chain(104, [
     ("document", "Decide", "One conclusion as the heading", None),
@@ -46,21 +46,21 @@ done(s, "intro")
 
 
 # ---- Gallery 1: the check loop as a sequence diagram ----
-s = Slide("The check loop", "Order of messages between you, Claude, the parts library, and the browser")
-s.header("Claude fixes the layout until the browser reports nothing", "Sequence diagram")
+s = Slide("The check loop", "Order of messages between you, the assistant, the parts library, and the browser")
+s.header("The assistant fixes layout issues found by the browser", "Sequence diagram")
 _, bottom = s.sequence(70, [
     ("you", "You", None, None, "user"),
-    ("claude", "Claude", None, C.PRIMARY, "ai"),
+    ("assistant", "Codex / Claude Code", None, C.PRIMARY, "ai"),
     ("parts", "svgparts", "parts library", None, "container"),
     ("browser", "Browser", "headless", None, "laptop"),
 ], [
-    ("you", "claude", "Diagram this design doc", None),
-    ("claude", "parts", "Write the figure with parts", None),
+    ("you", "assistant", "Diagram this design doc", None),
+    ("assistant", "parts", "Write the figure with parts", None),
     ("parts", "browser", "Render the PNG and run check()", None),
-    ("browser", "claude", "Overflow in one card", C.ORANGE),
-    ("claude", "parts", "Shorten the text and render again", None),
-    ("browser", "claude", "No problems found", C.GREEN),
-    ("claude", "you", "SVG, PNG, and what was left out", C.GREEN),
+    ("browser", "assistant", "Overflow in one card", C.ORANGE),
+    ("assistant", "parts", "Shorten the text and render again", None),
+    ("browser", "assistant", "No problems found", C.GREEN),
+    ("assistant", "you", "SVG, PNG, and what was left out", C.GREEN),
 ], step=36)
 s.bullets(s.M, bottom + 36, s.W - 2 * s.M, [
     "render() runs check() automatically, so every figure is measured before it is shown",
@@ -145,8 +145,8 @@ done(s, "gallery-4-parts")
 
 
 # ---- Intro in Japanese (README.ja.md) ----
-s = Slide("svg-infographic の仕組み", "Claude が伝えることを決め、部品集で描き、ブラウザで実寸を測ってから SVG と PNG を渡す")
-s.header("Claude が図を描き、見せる前に実寸で確かめる", "svg-infographic")
+s = Slide("svg-infographic の仕組み", "Codex / Claude Code が伝えることを決め、部品集で描き、ブラウザで実寸を測ってから SVG と PNG を渡す")
+s.header("Codex / Claude Code が図を描き、実寸で確かめる", "svg-infographic")
 s.section(84, "依頼から、確かめた図ができるまで")
 w, xs = s.chain(104, [
     ("document", "決める", "結論を 1 つ見出しにする", None),

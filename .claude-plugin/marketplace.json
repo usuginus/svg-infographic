@@ -5,7 +5,7 @@
     "url": "https://github.com/usuginus"
   },
   "metadata": {
-    "description": "Claude Code skill that draws business infographics as a single SVG and checks them as PNG",
+    "description": "Skill for Codex and Claude Code that draws business infographics as a single SVG and checks them as PNG",
     "version": "1.4.0"
   },
   "plugins": [
