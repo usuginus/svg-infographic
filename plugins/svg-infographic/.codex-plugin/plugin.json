@@ -1,7 +1,7 @@
 {
   "name": "svg-infographic",
   "version": "1.5.0",
-  "description": "Draws business infographics as a single slide-ready SVG and checks them as PNG before handing them over",
+  "description": "Turn articles, proposals, and meeting notes into editable SVG diagrams and shareable PNGs.",
   "author": {
     "name": "usuginus",
     "url": "https://github.com/usuginus"
@@ -18,8 +18,32 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "SVG Infographic",
-    "shortDescription": "Draw and check slide-ready SVG infographics",
+    "shortDescription": "Turn text into diagrams",
     "developerName": "usuginus",
-    "category": "Productivity"
+    "category": "Productivity",
+    "longDescription": "Give your readers the main idea of a long article, proposal, or set of meeting notes in one figure. SVG Infographic turns the text into a process diagram, comparison, or timeline and checks the layout in a browser for overlapping labels and clipped text. Edit the SVG when the source changes, or share the PNG in a slide or document. Rendering and layout checks run on your computer and require Python 3 and Chrome, Chromium, or Microsoft Edge.",
+    "capabilities": [
+      "Diagram text",
+      "Check SVG layouts",
+      "Export SVG and PNG"
+    ],
+    "logo": "./assets/icon.svg",
+    "composerIcon": "./assets/icon.svg",
+    "defaultPrompt": [
+      "Turn these meeting notes into one diagram showing what we decided and what happens next."
+    ]
+  },
+  "requires_local_executor": true,
+  "extensions": {
+    "com.openai": {
+      "publication": {
+        "translations": {
+          "ja-JP": {
+            "subtitle": "長い文章の要点を1枚の図に",
+            "description": "記事や企画書、議事録から要点を拾い、手順や違い、出来事の流れがひと目でわかる図にまとめます。文字の重なりやはみ出しはブラウザで確認します。元の文章が変わったらSVGを編集でき、PNGはそのままスライドや文書に貼り付けられます。画像の書き出しとレイアウトの検査には、お使いのパソコンにPython 3と、Chrome、Chromium、Microsoft Edgeのいずれかが必要です。"
+          }
+        }
+      }
+    }
   }
 }
