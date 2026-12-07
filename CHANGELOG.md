@@ -4,6 +4,14 @@ All notable changes to this project are recorded here. The format follows [Keep 
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-08
+
+### Added
+- Codex directory listing metadata with English and Japanese descriptions, an SVG icon, and desktop execution requirements. CONTRIBUTING.md explains how to package the plugin for submission.
+
+### Changed
+- Japanese briefing slides use short headings that identify each slide’s role and subject.
+
 ## [1.5.0] - 2026-12-06
 
 ### Added
@@ -65,6 +73,7 @@ All notable changes to this project are recorded here. The format follows [Keep 
 ### Added
 - The svg-infographic skill and the svgparts parts library.
 
-[Unreleased]: https://github.com/usuginus/svg-infographic/compare/v1.5.0...HEAD
+[Unreleased]: https://github.com/usuginus/svg-infographic/compare/v1.6.0...HEAD
+[1.6.0]: https://github.com/usuginus/svg-infographic/releases/tag/v1.6.0
 [1.5.0]: https://github.com/usuginus/svg-infographic/releases/tag/v1.5.0
 [1.4.0]: https://github.com/usuginus/svg-infographic/releases/tag/v1.4.0
