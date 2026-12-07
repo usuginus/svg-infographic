@@ -4,6 +4,8 @@ All notable changes to this project are recorded here. The format follows [Keep 
 
 ## [Unreleased]
 
+## [1.7.0] - 2026-12-08
+
 ### Added
 - Funnel, milestone, hub-and-spoke, kanban, and staircase layouts for selection, decisions, relationships, task status, and cumulative capabilities.
 - `Slide.card_cycle()` for rounded stage cards linked by thin clockwise arcs.
@@ -82,7 +84,8 @@ All notable changes to this project are recorded here. The format follows [Keep 
 ### Added
 - The svg-infographic skill and the svgparts parts library.
 
-[Unreleased]: https://github.com/usuginus/svg-infographic/compare/v1.6.0...HEAD
+[Unreleased]: https://github.com/usuginus/svg-infographic/compare/v1.7.0...HEAD
+[1.7.0]: https://github.com/usuginus/svg-infographic/releases/tag/v1.7.0
 [1.6.0]: https://github.com/usuginus/svg-infographic/releases/tag/v1.6.0
 [1.5.0]: https://github.com/usuginus/svg-infographic/releases/tag/v1.5.0
 [1.4.0]: https://github.com/usuginus/svg-infographic/releases/tag/v1.4.0
