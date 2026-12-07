@@ -248,6 +248,32 @@ ICONS = {
                  '<rect x="14.5" y="9" width="7" height="6" rx="1.5"/>',
                  '<rect x="2.5" y="15" width="7" height="6" rx="1.5"/>',
                  '<path d="M9.5,6 H12 V12 H14.5 M12,12 V18 H9.5"/>'],
+    "cloud": ['<path d="M6 18h11a4.5 4.5 0 0 0 .6-9A6 6 0 0 0 6 8.5 4.8 4.8 0 0 0 6 18Z"/>'],
+    "browser": ['<path d="M3 4h18v16H3z M3 9h18 M6 6.5h1 M10 6.5h1"/>'],
+    "phone": ['<path d="M7 3h10q1 0 1 1v16q0 1-1 1H7q-1 0-1-1V4q0-1 1-1z M10 17.5h4"/>'],
+    "terminal": ['<path d="M3 4h18v16H3z M6 9l3 3-3 3 M12 15h4"/>'],
+    "branch": ['<path d="M7 16V7 M7 14c0-4 10-1 10-7 M7 3a2 2 0 1 0 .01 0z M17 3a2 2 0 1 0 .01 0z M7 16a2.5 2.5 0 1 0 .01 0z"/>'],
+    "folder": ['<path d="M3 6h7l2 3h9v10H3z"/>'],
+    "mail": ['<path d="M3 5h18v14H3z M3 6l9 7 9-7"/>'],
+    "calendar": ['<path d="M4 5h16v16H4z M4 10h16 M8 3v4 M16 3v4 M8 14h2 M14 14h2"/>'],
+    "globe": ['<path d="M12 3a9 9 0 1 0 .01 0z M12 3c-5 4-5 14 0 18 5-4 5-14 0-18z M3 12h18"/>'],
+    "book": ['<path d="M12 6q-4-3-10-2v14q6-1 10 2 4-3 10-2V4q-6-1-10 2z M12 6v14"/>'],
+    "chart": ['<path d="M3 3v18h18 M7 17v-4 M12 17V9 M17 17V5"/>'],
+    "link": ['<path d="M9 14l6-6 M8 10l-3 3a4 4 0 0 0 6 6l3-3 M10 8l3-3a4 4 0 0 1 6 6l-3 3"/>'],
+    "clipboard": ['<path d="M8 5H5v16h14V5h-3 M9 3h6v4H9z M8 12h8 M8 16h5"/>'],
+    "tag": ['<path d="M3 4h9l9 9-8 8-10-10z M7 8h1"/>'],
+    "chat": ['<path d="M3 4h18v13H9l-6 4z M7 9h10 M7 13h6"/>'],
+    "megaphone": ['<path d="M3 9h6l10-5v16L9 15H3z M8 15l2 6h3l-2-5 M9 9v6"/>'],
+    "upload": ['<path d="M12 16V3 M7 8l5-5 5 5 M3 15v6h18v-6"/>'],
+    "download": ['<path d="M12 3v13 M7 11l5 5 5-5 M3 15v6h18v-6"/>'],
+    "sync": ['<path d="M4 11a8 8 0 0 1 14-5l2 2 M20 3v5h-5 M20 13a8 8 0 0 1-14 5l-2-2 M4 21v-5h5"/>'],
+    "flask": ['<path d="M9 3h6 M10 3v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3 M7 15h10"/>'],
+    "layers": ['<path d="M3 7l9-4 9 4-9 4z M3 12l9 4 9-4 M3 17l9 4 9-4"/>'],
+    "package": ['<path d="M3 7l9-4 9 4v10l-9 5-9-5z M3 7l9 5 9-5 M12 12v10 M7 5l10 5"/>'],
+    "receipt": ['<path d="M5 3l2 1.5L9 3l3 1.5L15 3l2 1.5L19 3v18l-3-1.5-4 1.5-4-1.5L5 21z M8 8h8 M8 12h8 M8 16h4"/>'],
+    "truck": ['<path d="M3 6h11v11H3z M14 10h4l3 4v3h-7 M5 18a2 2 0 1 0 4 0 2 2 0 1 0-4 0 M15 18a2 2 0 1 0 4 0 2 2 0 1 0-4 0"/>'],
+    "pin": ['<path d="M12 21s7-8 7-12a7 7 0 1 0-14 0c0 4 7 12 7 12z M9.5 9a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0"/>'],
+    "sliders": ['<path d="M3 6h5m4 0h9 M8 3v6h4V3z M3 17h11m4 0h3 M14 14v6h4v-6z"/>'],
 }
 
 
@@ -746,6 +772,70 @@ class Slide:
         self.dot(x + 4, y - 4, color)
         self.text(x + 14, y, label, 12, color, 500)
 
+    def legend(self, x: float, y: float, w: float, items: Sequence[tuple[str, str]]):
+        """Lay out (label, color) keys in reading order. Return the bottom y."""
+        if w <= 16:
+            raise ValueError("legend width must leave room for the label")
+        left, top = x, y
+        bottom = y
+        for label, color in items:
+            entry_width = 16 + text_width(label, 13)
+            if left > x and left + entry_width > x + w:
+                left, top = x, bottom + 8
+            self.dot(left + 5, top + 9, color, 5)
+            bottom = self.paragraph(left + 16, top + 14, w - (left - x) - 16, label) + 4
+            left += entry_width + 24
+        return bottom
+
+    def callout(self, x: float, y: float, w: float, title: str, body: str,
+                color: str = C.PRIMARY, icon: str | None = None):
+        """Draw a titled annotation sized to its wrapped text. Return the bottom y."""
+        inset = 48 if icon else 16
+        width = w - inset - 16
+        if width <= 0:
+            raise ValueError("callout width must leave room for text")
+        titles = wrap(title, width, 15)
+        lines = wrap(body, width, 13)
+        height = 32 + len(titles) * 22 + len(lines) * 20
+        self.card(x, y, w, height, color, tint(color))
+        if icon:
+            self.icon(icon, x + 16, y + 15, 22, color)
+        baseline = y + 29
+        for title_line in titles:
+            self.text(x + inset, baseline, title_line, 15, C.TEXT, 600, max_width=width)
+            baseline += 22
+        for body_line in lines:
+            self.text(x + inset, baseline, body_line, 13, C.SUB, max_width=width)
+            baseline += 20
+        return y + height
+
+    def checklist(self, x: float, y: float, w: float, items: Sequence[tuple[str, bool]]):
+        """Draw (label, completed) rows with a checkbox. Return the bottom y."""
+        if w <= 26:
+            raise ValueError("checklist width must leave room for the label")
+        bottom = y
+        for label, completed in items:
+            color = C.GREEN if completed else C.SUB
+            self.raw(f'<rect x="{x:.1f}" y="{y:.1f}" width="16" height="16" rx="3" '
+                     f'fill="{tint(color)}" stroke="{color}"/>')
+            if completed:
+                self.icon("check", x + 2, y + 2, 12, color)
+            last = self.paragraph(x + 26, y + 13, w - 26, label)
+            bottom = max(y + 16, last + 4)
+            y = bottom + 12
+        return bottom
+
+    def glossary(self, x: float, y: float, w: float, items: Sequence[tuple[str, str]]):
+        """Stack terms above their definitions, wrapping both. Return the bottom y."""
+        if w <= 0:
+            raise ValueError("glossary width must be positive")
+        bottom = y
+        for term, definition in items:
+            last = self.paragraph(x, y + 15, w, term, 15, C.TEXT, 600)
+            bottom = self.paragraph(x, last + 22, w, definition, 13, C.SUB) + 4
+            y = bottom + 18
+        return bottom
+
     def table(self, x: float, y: float, w: float, headers: Sequence[str], col_x: Sequence[float], rows: Sequence,
             highlight: Sequence[int] | dict = (), head_h: float = 30, row_h: float = 31,
             row_icons: Sequence | None = None):
@@ -991,6 +1081,238 @@ class Slide:
 
         place(root, 0, 0)
         return y + depth(root) * (box_h + level_gap) - level_gap
+
+    def cycle(self, cx: float, cy: float, radius: float, stages: Sequence[str], center: str,
+              highlight: int | None = None):
+        """Clockwise ring of arrow segments, starting at twelve o'clock. highlight is a zero-based stage."""
+        import math
+        if not 3 <= len(stages) <= 6 or radius < 100:
+            raise ValueError("cycle needs 3–6 stages and a radius of at least 100")
+        if highlight is not None and not 0 <= highlight < len(stages):
+            raise ValueError("cycle highlight must refer to a stage")
+        inner = radius * 0.51
+        middle = (radius + inner) / 2
+        sweep = math.tau / len(stages)
+        gap = 5 / inner
+        tip = min(0.18, sweep / 5)
+
+        def point(r, angle):
+            return f"{cx + r * math.cos(angle):.2f},{cy + r * math.sin(angle):.2f}"
+
+        for index, label in enumerate(stages):
+            angle = index * sweep - math.pi / 2
+            start = angle - sweep / 2 + gap
+            end = start + sweep - gap
+            path = (f"M{point(radius, start)} A{radius},{radius} 0 0 1 {point(radius, end)} "
+                    f"L{point(middle, end + tip)} L{point(inner, end)} "
+                    f"A{inner},{inner} 0 0 0 {point(inner, start)} L{point(middle, start + tip)} Z")
+            selected = index == highlight
+            fill = C.PRIMARY if selected else C.PRIMARY_BG
+            self.raw(f'<path d="{path}" fill="{fill}" stroke="{C.PRIMARY}" stroke-width="1.2" '
+                     'stroke-linejoin="round"/>')
+            lx = cx + middle * math.cos(angle)
+            ly = cy + middle * math.sin(angle)
+            self.text(lx, ly - 5, str(index + 1), 12, C.CARD if selected else C.PRIMARY, 600, "middle")
+            self.text(lx, ly + 15, label, 15, C.CARD if selected else C.TEXT, 600, "middle",
+                      max_width=radius - inner - 8)
+        self.text(cx, cy + 6, center, 18, C.TEXT, 600, "middle", max_width=inner * 1.8)
+        return cy + radius
+
+    def card_cycle(self, cx: float, cy: float, radius: float, stages: Sequence[str], center: str,
+                   card_w: float = 138, highlight: int | None = None):
+        """Place rounded cards along a clockwise circular path. Return the lowest card edge."""
+        import math
+        if not 3 <= len(stages) <= 6 or card_w <= 24 or radius <= 0:
+            raise ValueError("card_cycle needs 3–6 stages, positive radius and card width above 24")
+        if highlight is not None and not 0 <= highlight < len(stages):
+            raise ValueError("card_cycle highlight must refer to a stage")
+        wrapped = [wrap(label, card_w - 16, 15) for label in stages]
+        card_h = max(52, 20 + 20 * max(map(len, wrapped)))
+        sweep = math.tau / len(stages)
+        # Leave enough space between adjacent cards for a visible shaft and arrowhead.
+        if 2 * radius * math.sin(sweep / 2) < math.hypot(card_w, card_h) + 28:
+            raise ValueError("increase the radius or reduce card_w to leave room for arrows")
+
+        def point(angle):
+            return cx + radius * math.cos(angle), cy + radius * math.sin(angle)
+
+        def edge_angle(angle, direction):
+            # Find where the arc exits the card's bounding rectangle plus a small gap.
+            x, y = point(angle)
+            lo, hi = 0., sweep
+            for _ in range(18):
+                mid = (lo + hi) / 2
+                px, py = point(angle + direction * mid)
+                if abs(px - x) < card_w / 2 + 6 and abs(py - y) < card_h / 2 + 6:
+                    lo = mid
+                else:
+                    hi = mid
+            return angle + direction * hi
+
+        bottom = cy
+        for i, lines in enumerate(wrapped):
+            angle = i * sweep - math.pi / 2
+            x, y = point(angle)
+            sx, sy = point(edge_angle(angle, 1))
+            end = edge_angle(angle + sweep, -1)
+            ex, ey = point(end)
+            # The arrowhead follows the tangent at the end of the arc.
+            bx, by = ex + 8 * math.sin(end), ey - 8 * math.cos(end)
+            dx, dy = 4 * math.cos(end), 4 * math.sin(end)
+            path = (f"M{sx:.2f},{sy:.2f} A{radius},{radius} 0 0 1 {ex:.2f},{ey:.2f} "
+                    f"M{bx + dx:.2f},{by + dy:.2f} L{ex:.2f},{ey:.2f} L{bx - dx:.2f},{by - dy:.2f}")
+            self.raw(f'<path d="{path}" fill="none" stroke="{C.PRIMARY}" stroke-width="1.7" '
+                     'stroke-linecap="round" stroke-linejoin="round" data-part="arrow"/>')
+            border = C.PRIMARY if i == highlight else C.LINE
+            self.card(x - card_w / 2, y - card_h / 2, card_w, card_h, border, tint(border))
+            baseline = y + 5 - (len(lines) - 1) * 10
+            for row, line in enumerate(lines):
+                self.text(x, baseline + row * 20, line, 15, C.TEXT, 600, "middle", max_width=card_w - 16)
+            bottom = max(bottom, y + card_h / 2)
+        self.text(cx, cy + 6, center, 18, C.TEXT, 600, "middle",
+                  max_width=2 * radius - math.hypot(card_w, card_h) - 12)
+        return bottom
+
+    def funnel(self, x: float, y: float, w: float, stages: Sequence[str]):
+        """Draw progressively narrower bands for qualitative selection stages."""
+        if not stages or w < 96:
+            raise ValueError("funnel needs stages and enough width for its final band")
+        taper = 0.24 * w / len(stages)
+        for index, stage in enumerate(stages):
+            left = x + index * taper
+            right = x + w - index * taper
+            room = right - left - 2 * taper - 16
+            lines = wrap(stage, room, 15)
+            h = 26 + 20 * len(lines)
+            points = f"{left},{y} {right},{y} {right-taper},{y+h} {left+taper},{y+h}"
+            final = index == len(stages) - 1
+            self.raw(f'<polygon points="{points}" fill="{C.PRIMARY_BG if final else C.CARD}" '
+                     f'stroke="{C.PRIMARY if final else C.LINE}"/>')
+            for row, line in enumerate(lines):
+                self.text(x + w / 2, y + 28 + row * 20, line, 15, C.TEXT, 600, "middle", max_width=room)
+            y += h + 6
+        return y - 6
+
+    def milestones(self, x: float, y: float, w: float, items: Sequence[tuple[str, str]]):
+        """Mark each decision on a vertical rail with its exit criterion."""
+        if w <= 48:
+            raise ValueError("milestones width must leave room for text")
+        last_marker = None
+        bottom = y
+        for title, criterion in items:
+            marker = y + 10
+            if last_marker is not None:
+                self.line(x + 8, last_marker + 8, x + 8, marker - 8, C.ARROW)
+            self.raw(f'<path d="M{x+8},{marker-7} l7,7 -7,7 -7,-7 Z" fill="{C.PRIMARY_BG}" stroke="{C.PRIMARY}"/>')
+            last = self.paragraph(x + 32, y + 15, w - 32, title, 15, C.TEXT, 600)
+            bottom = self.paragraph(x + 32, last + 22, w - 32, criterion, 13, C.SUB) + 5
+            last_marker, y = marker, bottom + 24
+        return bottom
+
+    def hub_spoke(self, cx: float, cy: float, radius: float, hub: str, spokes: Sequence[str], card_w: float = 120):
+        """Connect peer cards to a central subject, without implying order or direction."""
+        import math
+        if not 2 <= len(spokes) <= 6 or card_w <= 24:
+            raise ValueError("hub_spoke needs 2–6 spokes and space for labels")
+        if radius < math.hypot(card_w, 56) + 12:
+            raise ValueError("increase the radius to separate the hub and spoke cards")
+        nodes = []
+        for index, label in enumerate(spokes):
+            angle = index * math.tau / len(spokes) - math.pi / 2
+            dx, dy = math.cos(angle), math.sin(angle)
+            offset = min(card_w / (2 * max(abs(dx), 1e-9)), 28 / max(abs(dy), 1e-9))
+            self.line(cx + dx * offset, cy + dy * offset,
+                      cx + dx * (radius - offset), cy + dy * (radius - offset), C.ARROW)
+            nodes.append((cx + radius * dx, cy + radius * dy, label))
+        self.box(cx - card_w / 2, cy - 28, card_w, 56, hub, border=C.PRIMARY, size=15)
+        for x, y, label in nodes:
+            self.box(x - card_w / 2, y - 28, card_w, 56, label, size=14)
+        return max(y for _, y, _ in nodes) + 28
+
+    def kanban(self, x: float, y: float, w: float, columns: Sequence[tuple[str, Sequence[str]]]):
+        """Group task cards under status headings. Empty columns retain their heading."""
+        if not columns:
+            raise ValueError("kanban needs a status column")
+        stride = (w + 16) / len(columns)
+        width = stride - 16
+        if width <= 32:
+            raise ValueError("increase the width for the status columns")
+        top = max(self.paragraph(x + i * stride, y + 16, width, title, 15, C.TEXT, 600)
+                  for i, (title, _) in enumerate(columns)) + 14
+        bottom = top
+        for i, (_, tasks) in enumerate(columns):
+            left = x + i * stride
+            self.line(left, top, left + width, top, C.PRIMARY, 2)
+            row = top + 12
+            for task in tasks:
+                h = 26 + 20 * len(wrap(task, width - 24))
+                self.card(left, row, width, h)
+                self.paragraph(left + 12, row + 26, width - 24, task, line_h=20)
+                bottom = max(bottom, row + h)
+                row += h + 8
+        return bottom
+
+    def staircase(self, x: float, y: float, w: float, levels: Sequence[tuple[str, str]]):
+        """Show cumulative capabilities on ascending steps. y is the top of the highest step."""
+        if not levels:
+            raise ValueError("staircase needs a level")
+        stride = w / len(levels)
+        room = stride - 28
+        if room <= 0:
+            raise ValueError("increase the width for the step labels")
+        rise = 28
+        content_h = max(36 + 22 * len(wrap(title, room, 15)) + 20 * len(wrap(body, room))
+                        for title, body in levels)
+        baseline = y + (len(levels) - 1) * rise + content_h
+        for i, (title, body) in enumerate(levels):
+            left = x + i * stride
+            top = y + (len(levels) - 1 - i) * rise
+            self.card(left, top, stride - 4, baseline - top, C.LINE, C.PRIMARY_BG)
+            last = self.paragraph(left + 12, top + 27, room, title, 15, C.TEXT, 600)
+            self.paragraph(left + 12, last + 24, room, body, 13, C.SUB)
+        return baseline
+
+    def matrix(self, x: float, y: float, w: float, columns: Sequence[str],
+               rows: Sequence[tuple[str, Sequence[str]]], label_w: float = 110):
+        """Map row and column categories to text cells. Wrap each row to fit its tallest cell."""
+        gap = 8
+        if not columns or any(len(cells) != len(columns) for _, cells in rows):
+            raise ValueError("matrix needs a column heading for each cell")
+        cell_w = (w - label_w) / len(columns) - gap
+        if min(cell_w, label_w) <= 24:
+            raise ValueError("matrix width must leave room for labels and cells")
+        lefts = [x + label_w + gap + i * (cell_w + gap) for i in range(len(columns))]
+        bottom = max(self.paragraph(left + 12, y + 15, cell_w - 24, title, 14, C.TEXT, 600)
+                     for left, title in zip(lefts, columns)) + 6
+        for label, cells in rows:
+            top = bottom + gap
+            line_count = max([len(wrap(label, label_w - 24, 14))] +
+                             [len(wrap(cell, cell_w - 24, 13)) for cell in cells])
+            height = 30 + max(0, line_count - 1) * 21
+            self.paragraph(x + 12, top + 20, label_w - 24, label, 14, C.TEXT, 600, line_h=21)
+            for left, cell in zip(lefts, cells):
+                self.card(left, top, cell_w, height)
+                self.paragraph(left + 12, top + 20, cell_w - 24, cell, line_h=21)
+            bottom = top + height
+        return bottom
+
+    def layer_stack(self, x: float, y: float, w: float, layers: Sequence[tuple[str, str]],
+                    label_w: float = 140):
+        """Stack (layer name, responsibility) bands from top to bottom. Return the bottom y."""
+        body_w = w - label_w - 32
+        if body_w <= 0 or label_w <= 32:
+            raise ValueError("layer_stack width must leave room for both columns")
+        bottom = y
+        for label, body in layers:
+            lines = max(len(wrap(label, label_w - 32, 15)), len(wrap(body, body_w, 13)))
+            height = 40 + max(0, lines - 1) * 22
+            self.card(x, y, w, height)
+            self.line(x + label_w, y + 9, x + label_w, y + height - 9)
+            self.paragraph(x + 16, y + 25, label_w - 32, label, 15, C.TEXT, 600, line_h=22)
+            self.paragraph(x + label_w + 16, y + 25, body_w, body, line_h=22)
+            bottom = y + height
+            y = bottom + 8
+        return bottom
 
     def roadmap(self, y: float, periods: Sequence[str], rows: Sequence, label_w: float = 150, row_h: float = 40,
             bar_h: float = 24):
