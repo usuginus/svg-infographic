@@ -48,6 +48,10 @@ s.render("/path/out.png")   # also writes /path/out.svg and runs check()
 | `stat` / `stats` | Label and value pair (`stats` lays them out in one row) |
 | `flow(y, items)` | Boxes in a row joined by arrows. An accent color sets the border and heading color |
 | `card` / `pill` / `status` / `bullets` | Card, number or category badge, status indicator, bullet list. Combine them to build custom cards |
+| `checklist(x, y, w, items)` | Show completion criteria with checked or empty boxes. Pass (label, completed boolean) pairs. |
+| `glossary(x, y, w, items)` | Explain terms in a narrow column. Pass (term, definition) pairs. Both this part and checklist wrap their text and return the bottom y. |
+| `legend(x, y, w, items)` | Color key for a diagram. Pass (label, color) pairs; entries wrap within the available width. |
+| `callout(x, y, w, title, body, color=, icon=)` | Annotation for an exception or qualification. Its height follows the text. Both parts return the bottom y. |
 | `table(x, y, w, headers, col_x, rows, highlight, row_icons)` | Table with a shaded header row. Rows in `highlight` get a light blue background; pass `{row: color}` to use the light background of another accent color. `row_icons` puts an 18px icon before the first cell of each row |
 | `steps(x, y, items)` | Numbered steps stacked vertically |
 | `arrow` / `arrow_down` / `line` / `dot` / `numbered` | Lines and marks |
@@ -77,6 +81,15 @@ s.render("/path/out.png")   # also writes /path/out.svg and runs check()
 | `swimlane(y, lanes, steps, edges)` | Swimlane: one band per owner, boxes placed by lane and column, joined by right-angle arrows |
 | `before_after(y, before, after)` | Before and after cards with an arrow between them. Lines given as `(text, True)` are colored as changed |
 | `tree(y, root)` | Hierarchy such as an org chart. Leaves are spread evenly and each parent is centered over its children |
+| `cycle(cx, cy, radius, stages, center, highlight=)` | Clockwise ring with 3–6 short stage labels. Name the recurring activity in the center. Optionally highlight one stage by its zero-based index. |
+| `card_cycle(cx, cy, radius, stages, center, card_w=, highlight=)` | Rounded step cards around a thin clockwise arrow path. Cards grow to fit wrapped stage names. Increase the radius for wider cards or more stages. |
+| `funnel(x, y, w, stages)` | Narrow a set of candidates in successive rounds. Band widths show sequence, independent of counts. |
+| `milestones(x, y, w, items)` | Mark decisions on a vertical line. Supply (decision, criterion for proceeding) pairs. |
+| `hub_spoke(cx, cy, radius, hub, spokes, card_w=)` | Place peers around one shared subject, with an undirected connection to each. |
+| `kanban(x, y, w, columns)` | Group tasks by status. Supply (status, task list) pairs in workflow order. |
+| `staircase(x, y, w, levels)` | Show cumulative capabilities. Give (level, capability) pairs from earliest to most advanced. |
+| `matrix(x, y, w, columns, rows, label_w=)` | Cross two sets of categories. Give each row as (row heading, list of cells in column order). Each row grows to fit its text. |
+| `layer_stack(x, y, w, layers, label_w=)` | Show layers of a system and their responsibilities. Pass (layer name, description) pairs from top to bottom. |
 | `roadmap(y, periods, rows)` | Roadmap: equal period columns and one row per team, with bars placed in period units |
 
 `box()` (and so `decision`, `terminal`, `swimlane`, and `tree`) wraps a title that does not fit to two lines. `box(..., icon=)` puts an icon left of the text. `sequence` actors and `tree` nodes take an icon as an optional fifth element, `rule_row` takes `cond_icon` / `result_icon`, and `before_after` takes `icons=(before, after)`.
@@ -85,7 +98,14 @@ Items passed to the parts can be plain tuples or named items, which are easier t
 
 Descriptions in `flow`, `chain` / `node`, and `timeline` can be a list of lines or a single string. A string is wrapped to the width of the part, and more than two lines is reported as a warning.
 
-There are 24 icons: `user` `users` `building` `server` `database` `laptop` `ai` `container` `wallet` `coin` `point` `warning` `check` `clock` `lock` `key` `document` `bell` `flag` `shield` `search` `funnel` `queue` `workflow`. Check their shapes with `python3 scripts/svgparts.py icons out.png`. To add a missing icon, add it to `ICONS` and check its shape in the catalog before using it (strokes only, inside 2–22 of a 24×24 grid).
+Built-in icons by use:
+
+- People, systems, and finance: `user` `users` `building` `server` `database` `laptop` `ai` `container` `wallet` `coin` `point`
+- Status, documents, and workflows: `warning` `check` `clock` `lock` `key` `document` `bell` `flag` `shield` `search` `funnel` `queue` `workflow`
+- Development and communication: `cloud` `browser` `phone` `terminal` `branch` `folder` `mail` `calendar` `globe` `book` `chart` `link`
+- Operations and logistics: `clipboard` `tag` `chat` `megaphone` `upload` `download` `sync` `flask` `layers` `package` `receipt` `truck` `pin` `sliders`
+
+Check their shapes with `python3 scripts/svgparts.py icons out.png`. To add a missing icon, add it to `ICONS` and check its shape in the catalog before using it (strokes only, inside 2–22 of a 24×24 grid).
 
 ## Basics of a readable slide
 
@@ -117,9 +137,15 @@ There are 24 icons: `user` `users` `building` `server` `database` `laptop` `ai` 
   - Boundaries of a range ("before the email is sent" and "after it is sent", etc.) → `span`
   - Differences before and after a change → `before_after`, coloring only the lines that changed
   - Who does each step of a process is the point (hand-offs between people, teams, or systems) → `swimlane`
+  - The last stage feeds the next iteration → `cycle`. Start at the top and describe what returns to the first stage. Put detailed explanations beside the ring. Choose `card_cycle` when the stage names need individual cards or a second line.
+  - Successive rounds narrow the choices → `funnel`. Each decision needs an explicit exit criterion → `milestones`.
+  - Several peers relate to one subject → `hub_spoke`. Tasks are grouped by status → `kanban`. Each level builds on the previous one → `staircase`.
+  - The reader needs to look up the intersection of two categories, such as a support policy by channel and severity → `matrix`
+  - A system has ordered layers, each with a distinct responsibility → `layer_stack`. Place the user-facing layer first when explaining a system from the outside in
   - Reporting lines or ownership (org chart, system components by team) → `tree`
   - Plans over quarters or months by team → `roadmap`. Do not put "today" markers or progress percentages on it; they change over time
   - Use rows of text boxes (`flow`) for procedures without branches and for chains of causes
+- For colors shared across a diagram, place a `legend` near the first use. For a caveat that qualifies the diagram, put a `callout` beside or below it.
 - **How to draw arrows**
   - Arrows are at least 28px long (`elbow` and `connector` warn when they are shorter). Short arrows squash the head and hide the direction. When placing nodes side by side, leave at least 40px between them
   - When a label or icon sits above or below an arrow, make the gap at least the label width plus 20px. Use circled numbers only when they do not clash with another numbering in the same figure

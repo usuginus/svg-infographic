@@ -4,6 +4,17 @@ All notable changes to this project are recorded here. The format follows [Keep 
 
 ## [Unreleased]
 
+## [1.7.0] - 2026-12-08
+
+### Added
+- Funnel, milestone, hub-and-spoke, kanban, and staircase layouts for selection, decisions, relationships, task status, and cumulative capabilities.
+- `Slide.card_cycle()` for rounded stage cards linked by thin clockwise arcs.
+- `Slide.cycle()` for recurring processes with clockwise arrow segments and an optional highlighted stage.
+- `Slide.matrix()` for two-way lookups and `Slide.layer_stack()` for layered system diagrams.
+- `Slide.legend()` for color keys and `Slide.callout()` for annotations that fit their text. Updated the public API signature record.
+- `Slide.checklist()` for completion criteria and `Slide.glossary()` for terms and definitions.
+- Twenty-six line icons for devices, development workflows, communication, documents, and logistics.
+
 ## [1.6.0] - 2026-12-08
 
 ### Added
@@ -73,7 +84,8 @@ All notable changes to this project are recorded here. The format follows [Keep 
 ### Added
 - The svg-infographic skill and the svgparts parts library.
 
-[Unreleased]: https://github.com/usuginus/svg-infographic/compare/v1.6.0...HEAD
+[Unreleased]: https://github.com/usuginus/svg-infographic/compare/v1.7.0...HEAD
+[1.7.0]: https://github.com/usuginus/svg-infographic/releases/tag/v1.7.0
 [1.6.0]: https://github.com/usuginus/svg-infographic/releases/tag/v1.6.0
 [1.5.0]: https://github.com/usuginus/svg-infographic/releases/tag/v1.5.0
 [1.4.0]: https://github.com/usuginus/svg-infographic/releases/tag/v1.4.0
