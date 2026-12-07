@@ -4,6 +4,9 @@ All notable changes to this project are recorded here. The format follows [Keep 
 
 ## [Unreleased]
 
+### Changed
+- Japanese briefing slides use short headings that identify each slide’s role and subject.
+
 ## [1.5.0] - 2026-12-06
 
 ### Added

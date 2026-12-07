@@ -10,7 +10,7 @@ Renderers draw SVG differently, so **a figure is not done until it has been conv
 
 ## Steps
 
-1. **Decide the message**: Identify the reader and the question the figure should answer. Write the source’s answer in one sentence. Use it as the slide heading.
+1. **Decide the message**: Identify the reader and the question the figure should answer. Write the source’s answer in one sentence to guide the diagram. Choose the visible heading using the language and slide context below.
 2. **Pick the elements**: Choose the facts, steps, or comparison axes that support the conclusion. Put at most 3–5 items in one row. If there are more, ask the user whether to group them or split the figure.
 3. **Decide the layout**: Choose the arrangement that fits the content. Do not force it into a fixed template. "Figure types and sizes" below is only a guide.
 4. **Write the SVG**: Write a generator script in a temporary working directory using the parts library `scripts/svgparts.py` (see "Parts library"). Draw directly only what the library cannot, following the same color and weight rules.
@@ -34,7 +34,7 @@ sys.path.insert(0, "<skill directory>/scripts")
 from svgparts import Slide, C
 
 s = Slide("Figure title", "One sentence describing the figure (used as aria-label)")
-s.header("A heading that states the conclusion", "Note at top right (ticket number, etc.)")
+s.header("Only the API writes orders", "Note at top right (ticket number, etc.)")
 s.stats(60, [("Downtime", "About 15 min", C.ORANGE), ("Affected bookings", "120", C.TEXT)])
 s.section(152, "Row heading")
 s.flow(166, [("Heading", ["Description line 1", "Description line 2"], None), ("Result", ["…"], C.ORANGE)])
@@ -89,7 +89,7 @@ There are 24 icons: `user` `users` `building` `server` `database` `laptop` `ai` 
 
 ## Basics of a readable slide
 
-- **One message per slide.** The heading states the conclusion, not the topic ("Cause: bookings spiked on Monday morning and the search server hit its CPU limit", not "Cause").
+- **One message per slide.** For an English explainer, prefer a heading that states the takeaway. For Japanese briefing slides, default to a short role and a concrete subject joined by a full-width colon, such as 「概要：暗号技術の弱点と暗号資産への影響」 or 「比較：主要チェーンの耐量子暗号への移行計画」. Choose the role to match the page (概要, 背景, 仕組み, 比較, 今後の対応). Put the takeaway in the diagram or its lead sentence. Use 「〜について」 when it reads naturally; a specific noun phrase often suffices. Follow a supplied title or deck convention.
 - **Show the reading order with the layout.** Assume left to right, top to bottom. Place overview before detail, cause before effect.
 - **Set a clear visual hierarchy.** Give the main message the most emphasis. Keep headings inside examples smaller or lighter, and style elements of equal importance alike.
 - **Align.** Align left edges, top edges, and spacing. Cards in the same row have the same width and height. Laying them out with `columns()` aligns them automatically.
